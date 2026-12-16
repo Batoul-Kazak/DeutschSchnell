@@ -6,7 +6,7 @@ import Event from "./Event"
 import { EventProp } from "../../types/Event"
 
 
-const events = [
+const events: EventProp[] = [
     { id: "1", img: img1, skill: "Speaking for travelling", level: "B1", date: "12 Mars 20220466", duration: "24 Hours", price: 120 },
     { id: "2", img: img2, skill: "Formal Writing | Acadimic", level: "C1", date: "3 April 2046", duration: "60 Hours", price: 240 },
     { id: "3", img: img3, skill: "Medicine in German", level: "C1", date: "16 Feb 2046", duration: "190 Hours", price: 330 },
@@ -18,7 +18,7 @@ const Events = () => {
         <h2 className="text-2xl font-bold uppercase text-light-violet">Schedule</h2>
         <h1 className="pb-20 text-4xl font-bold text-center">Upcoming Events</h1>
         <div className="flex flex-col gap-[7rem]">
-            {events.map((item: EventProp) =>
+            {events.map((item) =>
                 <Event key={item.id} item={item} />
             )}
         </div>

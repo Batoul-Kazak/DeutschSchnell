@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import type { Dispatch, SetStateAction } from 'react';
 import { Link as ScrollLink } from 'react-scroll';
 import HamburgerIcon from './HamburgerIcon/HamburgerIcon';
 import { Link as RouterLink } from 'react-router-dom';
@@ -11,7 +11,7 @@ type navItem = {
 
 interface SideBarProps {
     isHamburgerIconOpen: boolean;
-    setHamburgerIconOpen: (isOpen: boolean) => void;
+    setHamburgerIconOpen: Dispatch<SetStateAction<boolean>>;
     activeLink: string;
     setActiveLink: (id: string) => void;
     navItems: navItem[];

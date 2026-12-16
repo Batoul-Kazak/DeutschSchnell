@@ -1,4 +1,4 @@
-import { createContext, useRef, useState } from "react";
+import { createContext } from "react";
 import Navbar from "./components/NavBar/NavBar";
 import HeroSection from "./components/HeroSection/HeroSection";
 import ServicesSection from "./components/ServicesSection/ServicesSection";

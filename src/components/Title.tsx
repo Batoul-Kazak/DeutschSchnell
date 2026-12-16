@@ -1,4 +1,3 @@
-import React from 'react'
 import { twMerge } from 'tailwind-merge';
 
 export default function Title({number="", title="Title", className=""}:{number: string, title: string, className?: string}) {

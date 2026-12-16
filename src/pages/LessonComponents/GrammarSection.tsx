@@ -3,15 +3,21 @@ import RichText from "../../components/RichText/RichText";
 import { useDeutschSchnell } from "../../context/DeutschSchnellProvider";
 import Title from "../../components/Title";
 import Button from "../../components/Button/Button";
+import type { GrammarLesson } from "../../types/lesson";
 
-export default function GrammarSection({ currentLesson, lessonId }) {
+interface GrammarSectionProps {
+    currentLesson?: GrammarLesson;
+    lessonId: string;
+}
+
+export default function GrammarSection({ currentLesson, lessonId }: GrammarSectionProps) {
     const { setAnswer, userLessons } = useDeutschSchnell();
     const [showQuestions, setShowQuestions] = useState(false);
 
     const lessonData = userLessons[lessonId];
     const userAnswers = lessonData?.answers || {};
 
-    const handleGrammarChange = (groupIdx, qIdx, value) => {
+    const handleGrammarChange = (groupIdx: number, qIdx: number, value: string) => {
         const key = `grammar_${groupIdx}_${qIdx}`;
         setAnswer(lessonId, key, value);
     };
@@ -77,7 +83,7 @@ export default function GrammarSection({ currentLesson, lessonId }) {
                                                                 className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-dark-red"
                                                             />
                                                             <button
-                                                                onChange={() => handleGrammarChange(groupIdx, qIdx, q.answer)}
+                                                                onClick={() => handleGrammarChange(groupIdx, qIdx, q.answer)}
                                                                 className="px-3 py-2 text-sm text-white transition rounded-lg bg-light-violet hover:bg-dark-red"
                                                             >
                                                                 Show Answer

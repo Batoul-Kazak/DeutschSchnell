@@ -14,7 +14,6 @@ export default function TestButton({
 }: ButtonProps) {
 
     let baseClasses = '';
-    let activeClasses = '';
     let disabledClasses = '';
 
     switch (variant) {

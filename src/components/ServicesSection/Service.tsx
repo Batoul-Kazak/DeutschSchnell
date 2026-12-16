@@ -1,6 +1,15 @@
-import React, { useState } from 'react'
+import { useState } from 'react';
 
-export default function Service({ section }) {
+interface ServiceProps {
+    section: {
+        id: string;
+        image: string;
+        title: string;
+        description: string;
+    };
+}
+
+export default function Service({ section }: ServiceProps) {
     const [expandedId, setExpandedId] = useState<string | null>(null);
 
     const toggleExpand = (id: string) => {

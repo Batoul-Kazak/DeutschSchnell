@@ -26,7 +26,13 @@ type Page = {
   excerpt: string;
 };
 
-export type SearchItem = Lesson | Event | Instructor | Page;
+type Faq = {
+  type: 'faq';
+  question: string;
+  answer: string;
+};
+
+export type SearchItem = Lesson | Event | Instructor | Page | Faq;
 
 export const searchData: SearchItem[] = [
   {

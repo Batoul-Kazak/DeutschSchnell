@@ -1,10 +1,6 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { CoursesLessonsInitialState } from "../constants/CoursesMaterials";
-import { userDataExample } from "../constants";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export const DeutschSchnellContext = createContext(undefined);
-
-type AnswerValue = string | boolean | number;
+type AnswerValue = string;
 
 interface LessonData {
     answers: Record<string, AnswerValue>;
@@ -17,11 +13,22 @@ interface DeutschSchnellContextType {
     getLessonProgress: (lessonId: string) => LessonData | undefined;
 }
 
-export function DeutschSchnellProvider({ children }) {
-    const [userLessons, setUserLessons] = useState<Record<string, LessonData>>(() => {
+const DeutschSchnellContext = createContext<DeutschSchnellContextType | undefined>(undefined);
+
+function loadSavedProgress(): Record<string, LessonData> {
+    try {
         const saved = localStorage.getItem("deutschSchnell_progress");
-        return saved ? JSON.parse(saved) : CoursesLessonsInitialState;
-    });
+        const parsed: unknown = saved ? JSON.parse(saved) : {};
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+            ? (parsed as Record<string, LessonData>)
+            : {};
+    } catch {
+        return {};
+    }
+}
+
+export function DeutschSchnellProvider({ children }: { children: ReactNode }) {
+    const [userLessons, setUserLessons] = useState<Record<string, LessonData>>(loadSavedProgress);
     // const [userAnswers, setUserAnswers] = useState(userDataExample);
 
     const setAnswer = (lessonId: string, questionId: string, value: AnswerValue) => {

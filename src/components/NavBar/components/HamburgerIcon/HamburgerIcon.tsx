@@ -1,7 +1,14 @@
 import { motion } from 'framer-motion';
+import type { Dispatch, SetStateAction } from 'react';
 
 
-const HamburgerIcon = ({ isOpen = false, setIsOpen, className = "w-6 h-6" }) => {
+interface HamburgerIconProps {
+    isOpen?: boolean;
+    setIsOpen: Dispatch<SetStateAction<boolean>>;
+    className?: string;
+}
+
+const HamburgerIcon = ({ isOpen = false, setIsOpen, className = "w-6 h-6" }: HamburgerIconProps) => {
     return (
         <button onClick={() => setIsOpen((isOpen: boolean) => !isOpen)} className='md:hidden lg:hidden'>
             <svg

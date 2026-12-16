@@ -1,4 +1,14 @@
-import React, { useState } from 'react';
+import type { ChangeEventHandler } from 'react';
+
+type ColorScheme = 'violet' | 'blue' | 'green' | 'red' | 'yellow';
+
+interface CheckboxProps {
+  label?: string;
+  checked: boolean;
+  onChange: ChangeEventHandler<HTMLInputElement>;
+  disabled?: boolean;
+  colorScheme?: ColorScheme;
+}
 
 const Checkbox = ({ 
   label, 
@@ -6,8 +16,8 @@ const Checkbox = ({
   onChange, 
   disabled = false,
   colorScheme = 'violet' 
-}) => {
-  const colorMap = {
+}: CheckboxProps) => {
+  const colorMap: Record<ColorScheme, { checked: string; unchecked: string; icon: string }> = {
     violet: {
       checked: 'bg-light-violet border-light-violet',
       unchecked: 'border-dark-violet hover:border-light-violet',

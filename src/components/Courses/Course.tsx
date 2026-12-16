@@ -1,16 +1,22 @@
-import { pre } from 'framer-motion/client';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react';
 
 import { Link } from 'react-router-dom'
+import type { CourseLesson } from '../../types/course'
 
-export default function Course({ lesson, selectedCourse, lessonNumber }) {
+interface CourseProps {
+    lesson: CourseLesson;
+    selectedCourse: string;
+    lessonNumber: string;
+}
+
+export default function Course({ lesson, selectedCourse, lessonNumber }: CourseProps) {
     const [showText, setShowText] = useState(false);
 
     const getCourseImage = (courseLevel: string) => {
-        return `/public/images/${courseLevel}.jpg`;
+        return `/images/${courseLevel}.jpg`;
     }
 
-    function cutText(text, shownLettersCount)
+    function cutText(text: string, shownLettersCount: number)
     {
         let newText = text.slice(0, shownLettersCount);
         newText += "...";
@@ -20,7 +26,7 @@ export default function Course({ lesson, selectedCourse, lessonNumber }) {
     const shownDescriptionLettersCount = 100;
     const isTextHidden = shownDescriptionLettersCount < lesson.description.length;
 
-    function handleToggleDescriptionVisibility(e)
+    function handleToggleDescriptionVisibility(e: MouseEvent<HTMLButtonElement>)
     {
         e.preventDefault();
         setShowText(!showText);

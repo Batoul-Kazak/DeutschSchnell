@@ -1,6 +1,15 @@
-import React from 'react'
 
-export default function TeamTestimony({ item }) {
+interface TeamTestimonyProps {
+    item: {
+        id: number;
+        quote: string;
+        name: string;
+        title: string;
+        avatar: string;
+    };
+}
+
+export default function TeamTestimony({ item }: TeamTestimonyProps) {
     return (
         <div className="w-[40rem]  p-20 flex flex-col gap-10 overflow-hidden flex-shrink-0">
             <p className="font-serif text-xl italic font-extralight">"{item.quote}"</p>

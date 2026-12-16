@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useSearch } from '../../hooks/useSearch';
 import Logo from './components/Logo';
 import NavLinksContainer from './components/NavLinksContainer';
@@ -8,10 +8,17 @@ import SearchBar from './components/SearchBar';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
 import { scroller } from 'react-scroll';
 import { useNavigate } from 'react-router-dom';
-import { SearchItem } from '../../types/search';
+import type { SearchItem } from '../../types/search';
+import type { NavItem } from '../../types/nav';
 
 
-export default function Navbar({ navItems, isShowSearch, children = <div></div> }) {
+interface NavbarProps {
+    navItems: NavItem[];
+    isShowSearch?: boolean;
+    children?: ReactNode;
+}
+
+export default function Navbar({ navItems, isShowSearch, children = <div></div> }: NavbarProps) {
     const [activeLink, setActiveLink] = useState<string>('');
     const [isFixed, setIsFixed] = useState<boolean>(false);
     const { query, setQuery, results, showResults, setShowResults, searchRef } = useSearch();

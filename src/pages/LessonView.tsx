@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import BackToTopButton from "../components/JumpToTopButton/JumpToTopButton";
 // import Navbar from "./components/Navbar/Navbar";
@@ -28,14 +28,17 @@ const items = [
     "Present tense conjugation of 'sein' (to be)"
 ];
 
-const LessonView = ({ lessonId: propLessonId, courseId: propCourseId }) => {
+interface LessonViewProps {
+    lessonId?: string;
+    courseId?: string;
+}
+
+const LessonView = ({ lessonId: propLessonId, courseId: propCourseId }: LessonViewProps) => {
     const params = useParams<{ courseId: string; lessonId: string }>();
     const navigate = useNavigate();
 
-    const courseId = propCourseId || params.courseId;
-    const lessonId = propLessonId || params.lessonId;
-
-    if (!lessonId || !courseId) return <NotFound />
+    const courseId = propCourseId || params.courseId || "";
+    const lessonId = propLessonId || params.lessonId || "";
 
     const [wordsFilter, setWordsFilter] = useState("all");
 
@@ -45,9 +48,10 @@ const LessonView = ({ lessonId: propLessonId, courseId: propCourseId }) => {
         return res.json();
     }
 
-    const { data: manifestData, isLoading: isManifestLoading, error: manifestError } = useQuery({
+    const { data: manifestData, isLoading: isManifestLoading } = useQuery({
         queryKey: ["manifest", courseId],
-        queryFn: () => fetchManifestData(courseId)
+        queryFn: () => fetchManifestData(courseId),
+        enabled: !!courseId,
     });
 
     const { data: rawData, isLoading, error } = useQuery({
@@ -71,6 +75,7 @@ const LessonView = ({ lessonId: propLessonId, courseId: propCourseId }) => {
 
 
 
+    if (!lessonId || !courseId) return <NotFound />;
     if (isLoading || isManifestLoading || !manifestData) return <Loading />;
     if (error || !currentLesson) return <NotFound
         message="Sorry, the lesson you are looking for doesn't exist or has been moved."

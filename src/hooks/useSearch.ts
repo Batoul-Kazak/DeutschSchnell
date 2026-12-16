@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 // import { useNavigate } from 'react-router-dom';
-import { SearchItem } from '../types/Search';
-import { searchData } from './../../public/data/SearchData';
+import { searchData, type SearchItem } from '../types/search';
 
 export function useSearch() {
   const [query, setQuery] = useState<string>('');

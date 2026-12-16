@@ -1,4 +1,18 @@
-import React, { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
+
+type ColorScheme = 'violet' | 'blue' | 'green' | 'red' | 'yellow';
+type Size = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+interface PopUpProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title?: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  size?: Size;
+  colorScheme?: ColorScheme;
+  closeOnBackdrop?: boolean;
+}
 
 const PopUp = ({ 
   isOpen, 
@@ -9,10 +23,10 @@ const PopUp = ({
   size = 'md', 
   colorScheme = 'violet',
   closeOnBackdrop = true 
-}) => {
+}: PopUpProps) => {
   // Close on Escape key
   useEffect(() => {
-    const handleEsc = (e) => {
+    const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     if (isOpen) window.addEventListener('keydown', handleEsc);
@@ -21,7 +35,7 @@ const PopUp = ({
 
   if (!isOpen) return null;
 
-  const sizeClasses = {
+  const sizeClasses: Record<Size, string> = {
     sm: 'max-w-sm',
     md: 'max-w-md',
     lg: 'max-w-lg',
@@ -29,7 +43,7 @@ const PopUp = ({
     full: 'max-w-4xl'
   };
 
-  const colorMap = {
+  const colorMap: Record<ColorScheme, string> = {
     violet: 'border-t-4 border-light-violet',
     blue: 'border-t-4 border-light-blue',
     green: 'border-t-4 border-light-green',

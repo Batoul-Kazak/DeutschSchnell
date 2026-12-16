@@ -1,22 +1,30 @@
-import React, { useState } from 'react';
+type ColorScheme = 'violet' | 'blue' | 'green' | 'red' | 'yellow';
+type TriState = 'unanswered' | 'true' | 'false';
+
+interface TriStateCheckboxProps {
+  label?: string;
+  onChange?: (value: string) => void;
+  value?: string;
+  colorScheme?: ColorScheme;
+}
 
 const TriStateCheckbox = ({ 
   label, 
   onChange,
   value = "unanswered",
   colorScheme = 'violet' 
-}) => {
+}: TriStateCheckboxProps) => {
   // const [answer, setAnswer] = useState('unanswered');
 
   const handleClick = () => {
-    const states = ['unanswered', 'true', 'false'];
-    const currentIndex = states.indexOf(value);
+    const states: TriState[] = ['unanswered', 'true', 'false'];
+    const currentIndex = states.indexOf(value as TriState);
     const nextAnswer = states[(currentIndex + 1) % states.length];
     // setAnswer(nextAnswer);
     if (onChange) onChange(nextAnswer);
   };
 
-  const colorMap = {
+  const colorMap: Record<ColorScheme, Record<TriState, string>> = {
     violet: {
       true: 'bg-dark-green border-dark-green',
       false: 'bg-dark-red border-dark-red',

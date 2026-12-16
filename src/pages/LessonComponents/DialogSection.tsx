@@ -3,8 +3,14 @@ import MessageBubble from "./MessageBubble";
 import { useDeutschSchnell } from "../../context/DeutschSchnellProvider";
 import Title from "../../components/Title";
 import Button from "../../components/Button/Button";
+import type { DialogueLine } from "../../types/lesson";
 
-export default function DialogSection({ currentLesson, lessonId }) {
+interface DialogSectionProps {
+    currentLesson: DialogueLine[];
+    lessonId: string;
+}
+
+export default function DialogSection({ currentLesson, lessonId }: DialogSectionProps) {
     const {setAnswer, userLessons} = useDeutschSchnell();
 
     const [showQuestions, setShowQuestions] = useState(false);
@@ -16,7 +22,7 @@ export default function DialogSection({ currentLesson, lessonId }) {
 
     const correctAnswers = useMemo(() => {
         const answers: string[] = [];
-        currentLesson.forEach((item: any) => {
+        currentLesson.forEach((item) => {
             const matches = item.de.match(/\*\*(.*?)\*\*/g);
             if (matches) {
                 matches.forEach((match: string) => {
@@ -28,7 +34,7 @@ export default function DialogSection({ currentLesson, lessonId }) {
     }, [currentLesson]);
 
     const blankCounts = useMemo(() => {
-        return currentLesson.map((item: any) =>
+        return currentLesson.map((item) =>
             (item.de.match(/\*\*(.*?)\*\*/g) || []).length
         );
     }, [currentLesson]);
@@ -49,7 +55,7 @@ export default function DialogSection({ currentLesson, lessonId }) {
             <div className="flex flex-col gap-5 pt-10 text-xs sm:text-sm md:text-base place-content-center place-items-center">
                <Title title="Dialog" number="02" />
                 <div className="flex flex-col w-full gap-2 md:px-[80px]">
-                    {currentLesson.map((item: any, i: number) => {
+                    {currentLesson.map((item, i) => {
                         const globalIndex = blankCounts.slice(0, i).reduce((a, b) => a + b, 0);
                         return (
                             <MessageBubble

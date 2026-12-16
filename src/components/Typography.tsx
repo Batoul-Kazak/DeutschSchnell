@@ -1,4 +1,19 @@
-import React from 'react';
+import type { ElementType, ReactNode } from 'react';
+
+type Variant = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'body' | 'small' | 'caption' | 'large';
+type Color = 'default' | 'secondary' | 'violet' | 'blue' | 'green' | 'red' | 'white';
+type Align = 'left' | 'center' | 'right' | 'justify';
+type Weight = 'normal' | 'medium' | 'semibold' | 'bold';
+
+interface TypographyProps {
+  as?: ElementType;
+  variant?: Variant;
+  children: ReactNode;
+  className?: string;
+  color?: Color;
+  align?: Align;
+  weight?: Weight;
+}
 
 const Typography = ({ 
   as: Component = 'p', 
@@ -8,8 +23,8 @@ const Typography = ({
   color = 'default',
   align = 'left',
   weight = 'normal'
-}) => {
-  const variants = {
+}: TypographyProps) => {
+  const variants: Record<Variant, string> = {
     h1: 'text-4xl md:text-5xl font-bold leading-tight',
     h2: 'text-3xl md:text-4xl font-bold leading-snug',
     h3: 'text-2xl md:text-3xl font-semibold leading-normal',
@@ -22,7 +37,7 @@ const Typography = ({
     large: 'text-lg md:text-xl leading-relaxed'
   };
 
-  const colors = {
+  const colors: Record<Color, string> = {
     default: 'text-gray-900 dark:text-gray-100',
     secondary: 'text-gray-600 dark:text-gray-400',
     violet: 'text-light-violet',
@@ -32,14 +47,14 @@ const Typography = ({
     white: 'text-white'
   };
 
-  const alignments = {
+  const alignments: Record<Align, string> = {
     left: 'text-left',
     center: 'text-center',
     right: 'text-right',
     justify: 'text-justify'
   };
 
-  const weights = {
+  const weights: Record<Weight, string> = {
     normal: 'font-normal',
     medium: 'font-medium',
     semibold: 'font-semibold',

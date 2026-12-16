@@ -1,4 +1,21 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+
+type ColorScheme = 'violet' | 'blue' | 'green' | 'red' | 'yellow';
+
+interface Pair {
+  aIndex: number;
+  bIndex: number;
+}
+
+interface MatchComponentProps {
+  columnA: string[];
+  columnB: string[];
+  correctPairs: Pair[];
+  onMatchComplete?: () => void;
+  ColumnAText?: string;
+  ColumnBText?: string;
+  colorScheme?: ColorScheme;
+}
 
 const MatchComponent = ({ 
   columnA, 
@@ -8,13 +25,13 @@ const MatchComponent = ({
   ColumnAText = "Column A",
   ColumnBText = "Column B",
   colorScheme = 'violet'
-}) => {
-  const [selectedA, setSelectedA] = useState(null);
-  const [selectedB, setSelectedB] = useState(null);
-  const [matchedPairs, setMatchedPairs] = useState([]);
-  const [wrongAttempts, setWrongAttempts] = useState([]);
+}: MatchComponentProps) => {
+  const [selectedA, setSelectedA] = useState<number | null>(null);
+  const [selectedB, setSelectedB] = useState<number | null>(null);
+  const [matchedPairs, setMatchedPairs] = useState<Pair[]>([]);
+  const [wrongAttempts, setWrongAttempts] = useState<Pair[]>([]);
 
-  const colorMap = {
+  const colorMap: Record<ColorScheme, { selected: string; matched: string; wrong: string; default: string }> = {
     violet: {
       selected: 'bg-light-violet text-white border-light-violet',
       matched: 'bg-light-green text-dark-violet border-light-green',
@@ -49,7 +66,7 @@ const MatchComponent = ({
 
   const colors = colorMap[colorScheme] || colorMap.violet;
 
-  const handleSelectA = (index) => {
+  const handleSelectA = (index: number) => {
     if (matchedPairs.some(pair => pair.aIndex === index)) return;
     setSelectedA(index);
     
@@ -58,7 +75,7 @@ const MatchComponent = ({
     }
   };
 
-  const handleSelectB = (index) => {
+  const handleSelectB = (index: number) => {
     if (matchedPairs.some(pair => pair.bIndex === index)) return;
     setSelectedB(index);
     
@@ -67,7 +84,7 @@ const MatchComponent = ({
     }
   };
 
-  const checkMatch = (aIndex, bIndex) => {
+  const checkMatch = (aIndex: number, bIndex: number) => {
     const isCorrect = correctPairs.some(
       pair => pair.aIndex === aIndex && pair.bIndex === bIndex
     );
@@ -91,7 +108,7 @@ const MatchComponent = ({
     setSelectedB(null);
   };
 
-  const getItemClass = (type, index) => {
+  const getItemClass = (type: 'A' | 'B', index: number) => {
     const isMatched = matchedPairs.some(
       pair => type === 'A' ? pair.aIndex === index : pair.bIndex === index
     );

@@ -21,7 +21,7 @@ const Team = () => {
     return <div id="team" className="flex-col hidden gap-10 lg:flex place-content-center place-items-center">
         <div className="grid  lg:gap-10 md:w-auto w-[90%] gap-[40px] lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-1 place-content-center place-items-center">
             {TEAM_MEMBERS.map((member) => (
-                <TeamMember member={member} />
+                <TeamMember key={member.id} member={member} />
             ))}
         </div>
         <div className="relative w-full h-[50rem]">
@@ -35,7 +35,7 @@ const Team = () => {
             <div className="absolute left-[10%] top-[38%] translate-y-[-50%] z-10 bg-light-violet overflow-hidden  w-[40rem] h-[20rem] rounded-3xl">
                 <div className="flex text-white transition-transform duration-700 ease-in-out bg-light-violet rounded-3xl" style={{ transform: `translateX(-${currentTestimonial * 100}%)` }}>
                     {TESTIMONIALS.map(item => (
-                        <TeamTestimony item={item} />
+                        <TeamTestimony key={item.id} item={item} />
                     ))}
                 </div>
                 <div className="absolute z-30 top-[50%] translate-y-[-50%] -right-5 flex flex-col gap-3">

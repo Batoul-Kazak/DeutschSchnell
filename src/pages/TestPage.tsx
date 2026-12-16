@@ -7,7 +7,6 @@ import MatchComponent from '../components/Match';
 import FlashcardGrid from '../components/FlashCards';
 import audio from "../../public/audios/a.mp3"
 import PopUp from '../components/PopUp';
-import { tr } from 'framer-motion/client';
 import Select from '../components/Select';
 import Typography from '../components/Typography';
 

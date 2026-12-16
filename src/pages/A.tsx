@@ -1,8 +1,8 @@
 const items = Array.from({length: 10}, (_, i) => i);
 
 export const RandomPositionContainer = () => {
-  const generateUniquePositions = (count) => {
-    const positions = new Set();
+  const generateUniquePositions = (count: number) => {
+    const positions = new Set<string>();
     while (positions.size < count) {
       const row = Math.floor(Math.random() * 30);
       const col = Math.floor(Math.random() * 30);
@@ -26,7 +26,7 @@ export const RandomPositionContainer = () => {
         overflow: 'hidden'
       }}
     >
-      {items.map((item, index) => {
+      {items.map((_item, index) => {
         const { row, col } = positions[index];
         const topPercent = ((row + 0.5) / 30) * 100;
         const leftPercent = ((col + 0.5) / 30) * 100;

@@ -1,9 +1,15 @@
-import React from 'react'
 import { Link as ScrollLink } from 'react-scroll';
 import ThemeSwitcher from '../../ThemeSwitcher/ThemeSwitcher';
 import { Link as RouterLink } from 'react-router-dom';
+import type { NavItem } from '../../../types/nav';
 
-export default function NavLinksContainer({ navItems, setActiveLink, activeLink }) {
+interface NavLinksContainerProps {
+    navItems: NavItem[];
+    setActiveLink: (id: string) => void;
+    activeLink: string;
+}
+
+export default function NavLinksContainer({ navItems, setActiveLink, activeLink }: NavLinksContainerProps) {
     return (
         <nav className="lg:max-w-[60%] max-w-[300px] hidden md:block place-self-start nav-links ">
             <ul className="flex flex-wrap justify-between w-full gap-4 pt-3 place-content-center place-items-center ">

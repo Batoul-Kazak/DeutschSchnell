@@ -1,7 +1,14 @@
 import Title from "../../components/Title";
 import { WORD_TYPES } from "../../constants/lessonView"
+import type { Word } from "../../types/lesson";
 
-export default function VocabularySection({ wordsFilter, setWordsFilter, filteredWords }) {
+interface VocabularySectionProps {
+    wordsFilter: string;
+    setWordsFilter: (filter: string) => void;
+    filteredWords: Word[];
+}
+
+export default function VocabularySection({ wordsFilter, setWordsFilter, filteredWords }: VocabularySectionProps) {
 
     return (
         <div id="vocabulary" className="flex flex-col w-full gap-5 mt-8">

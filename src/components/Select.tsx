@@ -1,4 +1,25 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
+
+type ColorScheme = 'violet' | 'blue' | 'green' | 'red' | 'yellow';
+type Size = 'sm' | 'md' | 'lg';
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface SelectProps {
+  options?: SelectOption[];
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  colorScheme?: ColorScheme;
+  size?: Size;
+  label?: string;
+  error?: string;
+  searchable?: boolean;
+}
 
 const Select = ({
   options = [],
@@ -11,12 +32,12 @@ const Select = ({
   label,
   error,
   searchable = false,
-}) => {
+}: SelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const dropdownRef = useRef(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const colorMap = {
+  const colorMap: Record<ColorScheme, { border: string; bg: string; hover: string; selected: string; ring: string }> = {
     violet: {
       border: 'border-dark-violet focus:border-light-violet',
       bg: 'bg-white dark:bg-gray-800',
@@ -54,7 +75,7 @@ const Select = ({
     }
   };
 
-  const sizeMap = {
+  const sizeMap: Record<Size, string> = {
     sm: 'py-1.5 px-3 text-sm',
     md: 'py-2 px-4 text-base',
     lg: 'py-3 px-6 text-lg'
@@ -69,8 +90,8 @@ const Select = ({
     : options;
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false);
         setSearchTerm('');
       }
@@ -79,7 +100,7 @@ const Select = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSelect = (option) => {
+  const handleSelect = (option: SelectOption) => {
     onChange(option.value);
     setIsOpen(false);
     setSearchTerm('');

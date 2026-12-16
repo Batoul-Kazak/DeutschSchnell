@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 const fetchCourses = async () => {
-  const response = await fetch("data/courses.json");
+  const response = await fetch("/data/courses.json");
 
   if (!response.ok) {
     throw new Error("Failed to fetch courses");

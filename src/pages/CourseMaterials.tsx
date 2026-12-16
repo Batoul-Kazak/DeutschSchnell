@@ -1,18 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-interface Lesson {
-  id: number;
-  title: string;
-  type: 'lesson';
-}
-
-interface PracticeTest {
-  id: number;
-  title: string;
-  type: 'quiz';
-}
-
 interface PositionedItem extends Material {
   x: number;
   y: number;

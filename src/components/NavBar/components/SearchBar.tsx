@@ -1,4 +1,5 @@
 import { Search } from "@mui/icons-material";
+import type { SearchItem } from "../../../types/search";
 
 
 interface SearchBarProps {
@@ -6,8 +7,8 @@ interface SearchBarProps {
     onQueryChange: (value: string) => void;
     onFocus: () => void;
     showResults: boolean;
-    results: string[];
-    onResultSelect: (item: string) => void;
+    results: SearchItem[];
+    onResultSelect: (item: SearchItem) => void;
     searchRef: React.RefObject<HTMLDivElement>;
 }
 

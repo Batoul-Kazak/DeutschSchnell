@@ -9,8 +9,6 @@ const CourseContentSwitcher: React.FC = () => {
 
   if (!courseId || !itemId || !type) return <div>Loading...</div>;
 
-  const itemNumber = parseInt(itemId, 10);
-
   if (type === 'quiz') {
     return <Quiz course={courseId} quizId={itemId} />;
   } else {

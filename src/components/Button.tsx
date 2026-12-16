@@ -1,4 +1,19 @@
-import React from 'react';
+import type { MouseEventHandler, ReactNode } from 'react';
+
+type ColorScheme = 'violet' | 'blue' | 'green' | 'red' | 'yellow';
+type Variant = 'primary' | 'secondary' | 'danger';
+type Size = 'sm' | 'md' | 'lg';
+
+interface CustomButtonProps {
+  children: ReactNode;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  variant?: Variant;
+  colorScheme?: ColorScheme;
+  size?: Size;
+  disabled?: boolean;
+  fullWidth?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+}
 
 const CustomButton = ({ 
   children, 
@@ -9,8 +24,8 @@ const CustomButton = ({
   disabled = false,
   fullWidth = false,
   type = 'button'
-}) => {
-  const colorMap = {
+}: CustomButtonProps) => {
+  const colorMap: Record<ColorScheme, Record<Variant, string>> = {
     violet: {
       primary: 'bg-light-violet hover:bg-dark-violet text-white',
       secondary: 'bg-transparent border-2 border-light-violet text-light-violet hover:bg-light-violet hover:text-white',
@@ -38,7 +53,7 @@ const CustomButton = ({
     }
   };
 
-  const sizeMap = {
+  const sizeMap: Record<Size, string> = {
     sm: `px-3 py-1.5 text-sm ${fullWidth ? 'w-full' : 'w-[100px]'}`,
     md: `px-4 py-2 text-base ${fullWidth ? 'w-full' : 'w-[200px]'}`,
     lg: `px-6 py-3 text-lg ${fullWidth ? 'w-full' : 'w-60'}`

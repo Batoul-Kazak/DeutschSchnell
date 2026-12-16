@@ -63,7 +63,7 @@ export default function MessageBubble({
                                 text={item.de}
                                 replace={true}
     
-                                replacement={(match, matchIndex) => {
+                                replacement={(_match, matchIndex) => {
                                     const idx = globalIndex + matchIndex;
                                     const answerKey = `dialogue_${idx}`;
                                     const userValue = userAnswers?.[answerKey] || '';

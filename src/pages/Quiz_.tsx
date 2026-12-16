@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 interface Question {
   id: number;
@@ -8,7 +8,7 @@ interface Question {
   correctAnswer: number; // Index of the correct option
 }
 
-const Quiz_: React.FC<{ course: string; quizId: string }> = ({ course, quizId }) => {
+const Quiz_: React.FC<{ course: string; quizId: string }> = ({ course }) => {
   const navigate = useNavigate();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);

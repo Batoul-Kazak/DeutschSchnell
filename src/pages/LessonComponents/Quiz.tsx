@@ -62,7 +62,6 @@ interface QuizData {
 export default function Quiz({ course = 'A1', quizId : propQuizId }: { course?: string; quizId?: string }) {
   const params = useParams<{courseId: string, itemId: string}>();
   const quizId = propQuizId || params.itemId || 'q1';
-  const fileNum = quizId?.replace('q', '');
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -114,7 +113,7 @@ async function fetchQuiz(course: string, itemId: string): Promise<QuizData> {
 
   const calculateScore = () => {
     let points = 0;
-    data.questions.forEach((q, idx) => {
+    data.questions.forEach((q) => {
       if (q.type === 'reading' && selectedAnswer === q.correctAnswer) points++;
       if (q.type === 'fillBlank' && fillBlankAnswer.toLowerCase() === q.answer.toLowerCase()) points++;
     });

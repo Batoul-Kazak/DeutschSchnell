@@ -1,17 +1,22 @@
-import React, { useState } from 'react';
-import TriStateCheckbox from '../../components/TriStateCheckbox';
+import { useState } from 'react';
 import { useDeutschSchnell } from '../../context/DeutschSchnellProvider';
 import Title from '../../components/Title';
 import ReadingPracticeSection from './ReadingPracticeSection';
+import type { ReadingLesson } from '../../types/lesson';
 
-export default function ReadingSection({ currentLesson, lessonId }) {
+interface ReadingSectionProps {
+    currentLesson: ReadingLesson;
+    lessonId: string;
+}
+
+export default function ReadingSection({ currentLesson, lessonId }: ReadingSectionProps) {
     const {setAnswer, userLessons} = useDeutschSchnell();
     const [showQuestions, setShowQuestions] = useState(false);
 
     const lessonData = userLessons[lessonId];
     const userAnswers = lessonData?.answers || {};
 
-    const handleAnswerChange = (questionType, questionIndex, value) => {
+    const handleAnswerChange = (questionType: string, questionIndex: number, value: string) => {
         const key = `${questionType}_${questionIndex}`;
         setAnswer(lessonId, key, value);
     }
@@ -45,7 +50,7 @@ export default function ReadingSection({ currentLesson, lessonId }) {
             {showQuestions && <div>
                 {currentLesson?.readingQuestions && (
                     <ReadingPracticeSection
-                    currentLesson={currentLesson} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
+                    questions={currentLesson.readingQuestions} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
                     />
                 )}
             </div>}

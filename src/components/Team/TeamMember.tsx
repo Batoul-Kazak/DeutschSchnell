@@ -13,7 +13,17 @@ const COLOR_CLASSES = {
     yellow: "dark:text-light-yellow text-dark-yellow"
 };
 
-export default function TeamMember({ member }) {
+interface TeamMemberProps {
+    member: {
+        id: string;
+        name: string;
+        role: string;
+        image: string;
+        color: string;
+    };
+}
+
+export default function TeamMember({ member }: TeamMemberProps) {
     return (
         <div className='py-5'>
             <div key={member.id} className="relative lg:pt-[7rem] md:w-auto w-[90%] p-5 bg-gray-200 dark:bg-light-violet/50 shadow-md h-[20rem] rounded-3xl place-content-center pt-[10rem] place-items-center flex gap-5 flex-col">

@@ -173,18 +173,16 @@ import LoadingTest from "./components/LoadingTest";
 import FinishedTest from "./components/FinishedTest";
 import { useEffect, useMemo } from "react";
 
-export default function Tests({ level: propLevel }) {
+export default function Tests({ level: propLevel }: { level?: string }) {
   const navigate = useNavigate();
   const params = useParams<{ level: string }>();
 
-  const level = propLevel || params.level;
+  const level = propLevel || params.level || "";
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["testData", level],
     queryFn: async () => {
       if (!level) throw new Error("Level is undefined");
-
-      const levelKey = level?.toUpperCase();
 
       const res = await fetch(`/data/tests/${level}.json`);
       if (!res.ok) throw new Error("Failed to load test data");
@@ -203,7 +201,6 @@ export default function Tests({ level: propLevel }) {
 
   const {
     currentQuestionIndex,
-    selectedAnswers,
     isFinished,
     timeLeft,
     answerRefs,
@@ -214,7 +211,6 @@ export default function Tests({ level: propLevel }) {
     handleSubmit,
     reset,
     getResult,
-    score,
     feedback,
     currentQuestion,
     selectedAnswerId,

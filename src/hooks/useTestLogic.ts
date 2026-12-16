@@ -228,7 +228,7 @@ export const useTestLogic = ({ levelData, level }: UseTestLogicProps) => {
     );
   };
 
-  const { score } = levelData ? getResult() : { score: 0, earned: 0, total: 0 };
+  const { score } = getResult();
   const feedback = getFeedback(score);
 
   return {

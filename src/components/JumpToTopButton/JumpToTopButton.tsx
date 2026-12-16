@@ -8,7 +8,6 @@ const JumpToTopButton = ({ color = "bg-light-violet" }) => {
     useEffect(() => {
         const toggleArrowState = () => {
             const scrollPosition = window.scrollY;
-            const windowHeight = window.innerHeight;
             const docHeight = document.documentElement.scrollHeight;
 
             if (scrollPosition > 300) {

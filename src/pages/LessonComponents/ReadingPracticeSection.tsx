@@ -1,29 +1,35 @@
-import React from 'react'
 import TriStateCheckbox from '../../components/TriStateCheckbox';
 import Button from '../../components/Button/Button';
+import type { AnswerChangeHandler, ReadingQuestions } from '../../types/lesson';
 
-export default function ReadingPracticeSection({ currentLesson, userAnswers, handleAnswerChange }) {
+interface SectionProps {
+    questions: ReadingQuestions;
+    userAnswers: Record<string, string>;
+    handleAnswerChange: AnswerChangeHandler;
+}
+
+export default function ReadingPracticeSection({ questions, userAnswers, handleAnswerChange }: SectionProps) {
     return (
         <div className="flex flex-col gap-10 pt-10">
             <h2 className="text-3xl font-bold text-light-violet">Reading Comprehension</h2>
 
-            {currentLesson.readingQuestions.trueFalse.length > 0 && (
+            {questions.trueFalse.length > 0 && (
                 <TrueFalseSection
-                    currentLesson={currentLesson} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
+                    questions={questions} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
 
                 />
             )}
 
-            {currentLesson.readingQuestions.multipleChoice.length > 0 && (
+            {questions.multipleChoice.length > 0 && (
                 <ChooseCorrectAnswerSection
-                    currentLesson={currentLesson} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
+                    questions={questions} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
 
                 />
             )}
 
-            {currentLesson.readingQuestions.shortAnswer.length > 0 && (
+            {questions.shortAnswer.length > 0 && (
                 <WritingSection
-                    currentLesson={currentLesson} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
+                    questions={questions} userAnswers={userAnswers} handleAnswerChange={handleAnswerChange}
 
                 />
             )}
@@ -38,12 +44,12 @@ export default function ReadingPracticeSection({ currentLesson, userAnswers, han
 }
 
 
-function TrueFalseSection({ currentLesson, handleAnswerChange, userAnswers }) {
+function TrueFalseSection({ questions, handleAnswerChange, userAnswers }: SectionProps) {
     return (
         <div className="p-6 bg-light-violet/20 rounded-xl">
             <h3 className="mb-4 text-xl font-bold text-light-violet">True or False</h3>
             <div className="space-y-4">
-                {currentLesson.readingQuestions.trueFalse.map((q, i) => (
+                {questions.trueFalse.map((q, i) => (
                     <div key={i} className="flex items-start gap-4">
                         <div className="flex items-center justify-center w-6 h-6 mt-1 border-2 rounded-full border-dark-red">
                             <span className="text-xs font-bold text-dark-red">{i + 1}</span>
@@ -57,12 +63,12 @@ function TrueFalseSection({ currentLesson, handleAnswerChange, userAnswers }) {
     );
 }
 
-function ChooseCorrectAnswerSection({ currentLesson, handleAnswerChange, userAnswers }) {
+function ChooseCorrectAnswerSection({ questions, handleAnswerChange, userAnswers }: SectionProps) {
     return (
         <div className="p-6 bg-light-violet/20 rounded-xl">
             <h3 className="mb-4 text-xl font-bold text-light-violet">Choose the Correct Answer</h3>
             <div className="space-y-6">
-                {currentLesson.readingQuestions.multipleChoice.map((q, i) => {
+                {questions.multipleChoice.map((q, i) => {
                     const currentAnswer = userAnswers[`mc_${i}`];
                     
                     return (
@@ -96,12 +102,12 @@ function ChooseCorrectAnswerSection({ currentLesson, handleAnswerChange, userAns
     )
 }
 
-function WritingSection({ currentLesson, handleAnswerChange, userAnswers }) {
+function WritingSection({ questions, handleAnswerChange, userAnswers }: SectionProps) {
     return (
         <div className="p-6 bg-light-violet/20 rounded-xl">
             <h3 className="mb-4 text-xl font-bold text-light-violet">Answer in Complete Sentences</h3>
             <div className="space-y-5">
-                {currentLesson.readingQuestions.shortAnswer.map((q, i) => (
+                {questions.shortAnswer.map((q, i) => (
                     <div key={i}>
                         <p className="mb-2">
                             <span className="mr-2 font-bold text-dark-green">{i + 1}.</span> {q.question}

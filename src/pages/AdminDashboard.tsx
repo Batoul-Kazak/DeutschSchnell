@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   BarChart,
   Bar,
@@ -128,7 +128,7 @@ export default function AdminDashboard() {
       value: genderCount[key],
     }));
 
-    const ageGroups = { "18-25": 0, "26-35": 0, "36+": 0 };
+    const ageGroups: Record<string, number> = { "18-25": 0, "26-35": 0, "36+": 0 };
     filtered.forEach((u) => {
       if (u.age <= 25) ageGroups["18-25"]++;
       else if (u.age <= 35) ageGroups["26-35"]++;
@@ -264,7 +264,7 @@ export default function AdminDashboard() {
                     paddingAngle={5}
                     dataKey="value"
                   >
-                    {stats.genderData.map((entry, index) => (
+                    {stats.genderData.map((_entry, index) => (
                       <Cell
                         key={`cell-${index}`}
                         fill={CHART_COLORS[index % CHART_COLORS.length]}

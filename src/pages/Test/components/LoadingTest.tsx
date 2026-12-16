@@ -1,4 +1,4 @@
-export default function LoadingTest({ level }) {
+export default function LoadingTest({ level }: { level: string }) {
     return (
         <div className="relative flex items-center justify-center min-h-screen overflow-hidden bg-dark-yellow">
             <div

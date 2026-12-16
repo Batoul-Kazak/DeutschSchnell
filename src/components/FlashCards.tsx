@@ -1,4 +1,29 @@
-import React, { useState, useRef } from 'react';
+import { useState } from 'react';
+
+type Layout = 'grid-4' | 'grid-9' | 'grid-16' | 'learning';
+type GridSize = 'sm' | 'md' | 'lg';
+
+export interface FlashCard {
+  content: string;
+  text?: string;
+  audio?: string;
+  label?: string;
+  backImage?: string;
+}
+
+interface FlashcardGridProps {
+  cards: FlashCard[];
+  layout?: Layout;
+  learningMode?: boolean;
+  questionAudio?: string | null;
+  questionText?: string;
+  allowReplayQuestion?: boolean;
+  maxAttempts?: number | null;
+  cardContentType?: 'image' | 'text';
+  initialFlipState?: 'flipped' | 'shown';
+  onCardClick?: (index: number, card: FlashCard) => void;
+  gridSize?: GridSize;
+}
 
 const FlashcardGrid = ({
   cards,
@@ -12,16 +37,15 @@ const FlashcardGrid = ({
   initialFlipState = 'flipped',
   onCardClick,
   gridSize = "md"
-}) => {
-  const [flippedCards, setFlippedCards] = useState(
+}: FlashcardGridProps) => {
+  const [flippedCards, setFlippedCards] = useState<number[]>(
     initialFlipState === 'shown' 
       ? cards.map((_, i) => i) 
       : []
   );
   const [attempts, setAttempts] = useState(0);
-  const audioRef = useRef(null);
 
-  const gridCols = {
+  const gridCols: Record<Layout, string> = {
     'grid-4': 'grid-cols-2',
     'grid-9': 'grid-cols-3',
     'grid-16': 'grid-cols-4',
@@ -43,7 +67,7 @@ const FlashcardGrid = ({
     }
   };
 
-  const handleCardClick = (index) => {
+  const handleCardClick = (index: number) => {
     if (maxAttempts && attempts >= maxAttempts) return;
 
     if (!learningMode && !flippedCards.includes(index)) {
@@ -68,7 +92,7 @@ const FlashcardGrid = ({
     }
   };
 
-  const renderCardContent = (card, index) => {
+  const renderCardContent = (card: FlashCard, index: number) => {
     const isFlipped = flippedCards.includes(index);
     const showContent = learningMode || isFlipped || initialFlipState === 'shown';
 
@@ -127,7 +151,7 @@ const FlashcardGrid = ({
           <button
             key={index}
             onClick={() => handleCardClick(index)}
-            disabled={maxAttempts && attempts >= maxAttempts}
+            disabled={maxAttempts !== null && attempts >= maxAttempts}
             className={` ${cardWidth}
               aspect-square relative overflow-hidden cursor-pointer
               transition-transform duration-300 hover:scale-105
